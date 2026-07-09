@@ -1,0 +1,528 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Pretendard", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #222;
+    background: #fff;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+img {
+    vertical-align: middle;
+}
+
+/* 마우스 커서 ============================ */
+/* 기본 커서 */
+body {
+    cursor: url('../images/cursor.png'), auto;
+}
+
+/* 클릭 가능한 요소 전체 호버 시 커서 */
+a, a *,
+button, button *,
+li, li *,
+.scroll-down, .scroll-down *,
+#fp-nav, #fp-nav * {
+    cursor: url('../images/cursor_hover.png'), auto !important;
+}
+
+/* SVG가 마우스 이벤트를 가로채지 못하게 막음 (커서 풀리는 현상 방지) */
+.scroll-down svg,
+.scroll-down svg *,
+#fp-nav svg,
+#fp-nav svg * {
+    pointer-events: none;
+}
+
+/* 폰트 =============================================================*/
+@font-face {
+    font-family: "NeoDunggeunmoPro";
+    src: url("../fonts/NeoDunggeunmoPro-Regular.woff2") format("woff2");
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* fullPage 섹션 공통 =========================================*/
+.section {
+    width: 100%;
+    height: 100vh;
+}
+
+
+/* fullPage 네비게이션 dot 색상 =========================================*/
+#fp-nav ul li a span {
+    background: #FF1DC5 !important;
+}
+
+
+/* 제이쿼리 css 복붙한것 ============================================= */
+/*!
+ * fullPage 2.9.7
+ * https://github.com/alvarotrigo/fullPage.js
+ * MIT licensed
+ *
+ * Copyright (C) 2013 alvarotrigo.com - A project by Alvaro Trigo
+ */
+html.fp-enabled,
+.fp-enabled body {
+    margin: 0;
+    padding: 0;
+    overflow:hidden;
+
+    /*Avoid flicker on slides transitions for mobile phones #336 */
+    -webkit-tap-highlight-color: rgba(0,0,0,0);
+}
+.fp-section {
+    position: relative;
+    -webkit-box-sizing: border-box; /* Safari<=5 Android<=3 */
+    -moz-box-sizing: border-box; /* <=28 */
+    box-sizing: border-box;
+}
+.fp-slide {
+    float: left;
+}
+.fp-slide, .fp-slidesContainer {
+    height: 100%;
+    display: block;
+}
+.fp-slides {
+    z-index:1;
+    height: 100%;
+    overflow: hidden;
+    position: relative;
+    -webkit-transition: all 0.3s ease-out; /* Safari<=6 Android<=4.3 */
+    transition: all 0.3s ease-out;
+}
+.fp-section.fp-table, .fp-slide.fp-table {
+    display: table;
+    table-layout:fixed;
+    width: 100%;
+}
+.fp-tableCell {
+    display: table-cell;
+    vertical-align: middle;
+    width: 100%;
+    height: 100%;
+}
+.fp-slidesContainer {
+    float: left;
+    position: relative;
+}
+.fp-controlArrow {
+    -webkit-user-select: none; /* webkit (safari, chrome) browsers */
+    -moz-user-select: none; /* mozilla browsers */
+    -khtml-user-select: none; /* webkit (konqueror) browsers */
+    -ms-user-select: none; /* IE10+ */
+    position: absolute;
+    z-index: 4;
+    top: 50%;
+    cursor: pointer;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    margin-top: -38px;
+    -webkit-transform: translate3d(0,0,0);
+    -ms-transform: translate3d(0,0,0);
+    transform: translate3d(0,0,0);
+}
+.fp-controlArrow.fp-prev {
+    left: 15px;
+    width: 0;
+    border-width: 38.5px 34px 38.5px 0;
+    border-color: transparent #fff transparent transparent;
+}
+.fp-controlArrow.fp-next {
+    right: 15px;
+    border-width: 38.5px 0 38.5px 34px;
+    border-color: transparent transparent transparent #fff;
+}
+.fp-scrollable {
+    overflow: hidden;
+    position: relative;
+}
+.fp-scroller{
+    overflow: hidden;
+}
+.iScrollIndicator{
+    border: 0 !important;
+}
+.fp-notransition {
+    -webkit-transition: none !important;
+    transition: none !important;
+}
+#fp-nav {
+    position: fixed;
+    z-index: 100;
+    margin-top: -32px;
+    top: 50%;
+    opacity: 1;
+    -webkit-transform: translate3d(0,0,0);
+}
+#fp-nav.right {
+    right: 17px;
+}
+#fp-nav.left {
+    left: 17px;
+}
+.fp-slidesNav{
+    position: absolute;
+    z-index: 4;
+    opacity: 1;
+    -webkit-transform: translate3d(0,0,0);
+    -ms-transform: translate3d(0,0,0);
+    transform: translate3d(0,0,0);
+    left: 0 !important;
+    right: 0;
+    margin: 0 auto !important;
+}
+.fp-slidesNav.bottom {
+    bottom: 17px;
+}
+.fp-slidesNav.top {
+    top: 17px;
+}
+#fp-nav ul,
+.fp-slidesNav ul {
+  margin: 0;
+  padding: 0;
+}
+#fp-nav ul li,
+.fp-slidesNav ul li {
+    display: block;
+    width: 14px;
+    height: 13px;
+    margin: 7px;
+    position:relative;
+}
+.fp-slidesNav ul li {
+    display: inline-block;
+}
+#fp-nav ul li a,
+.fp-slidesNav ul li a {
+    display: block;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    text-decoration: none;
+}
+#fp-nav ul li a.active span,
+.fp-slidesNav ul li a.active span,
+#fp-nav ul li:hover a.active span,
+.fp-slidesNav ul li:hover a.active span{
+    height: 12px;
+    width: 12px;
+    margin: -6px 0 0 -6px;
+    border-radius: 100%;
+ }
+#fp-nav ul li a span,
+.fp-slidesNav ul li a span {
+    border-radius: 50%;
+    position: absolute;
+    z-index: 1;
+    height: 4px;
+    width: 4px;
+    border: 0;
+    background: #333;
+    left: 50%;
+    top: 50%;
+    margin: -2px 0 0 -2px;
+    -webkit-transition: all 0.1s ease-in-out;
+    -moz-transition: all 0.1s ease-in-out;
+    -o-transition: all 0.1s ease-in-out;
+    transition: all 0.1s ease-in-out;
+}
+#fp-nav ul li:hover a span,
+.fp-slidesNav ul li:hover a span{
+    width: 10px;
+    height: 10px;
+    margin: -5px 0px 0px -5px;
+}
+#fp-nav ul li .fp-tooltip {
+    position: absolute;
+    top: -2px;
+    color: #fff;
+    font-size: 14px;
+    font-family: arial, helvetica, sans-serif;
+    white-space: nowrap;
+    max-width: 220px;
+    overflow: hidden;
+    display: block;
+    opacity: 0;
+    width: 0;
+    cursor: pointer;
+}
+#fp-nav ul li:hover .fp-tooltip,
+#fp-nav.fp-show-active a.active + .fp-tooltip {
+    -webkit-transition: opacity 0.2s ease-in;
+    transition: opacity 0.2s ease-in;
+    width: auto;
+    opacity: 1;
+}
+#fp-nav ul li .fp-tooltip.right {
+    right: 20px;
+}
+#fp-nav ul li .fp-tooltip.left {
+    left: 20px;
+}
+.fp-auto-height.fp-section,
+.fp-auto-height .fp-slide,
+.fp-auto-height .fp-tableCell{
+    height: auto !important;
+}
+
+.fp-responsive .fp-auto-height-responsive.fp-section,
+.fp-responsive .fp-auto-height-responsive .fp-slide,
+.fp-responsive .fp-auto-height-responsive .fp-tableCell {
+    height: auto !important;
+}
+/* 여기까지 풀페이지 작성되어있던 것 ================================ */
+
+
+
+/* 섹션1 메인배너 영상 =========================================*/
+.video-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.video-wrap video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 스크롤 다운 화살표 */
+.scroll-down {
+    position: absolute;
+    left: 50%;
+    bottom: 120px;
+    transform: translateX(-50%);
+    z-index: 10;
+    cursor: pointer;
+    text-align: center;
+}
+
+.scroll-text {
+    color: #FF1DC5;
+    font-family: "NeoDunggeunmoPro";
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    /* margin-bottom: 8px; */
+    /* animation: scrollBounce 1.8s ease-in-out infinite; */
+}
+
+.scroll-down svg {
+    display: block;
+    margin: 0 auto;
+    animation: scrollBounce 1.8s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(12px);
+    }
+}
+
+
+/* 섹션2 예랑가랑 소개 zip ========================================= */
+.section1_bg{
+    background-image: url(../images/section1_bg.png);
+    background-repeat: no-repeat;
+    background-position: center center;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.section1_bg img{
+    max-width: 80%;
+    height: auto;
+}
+.fade-up-img {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-up-img.is-active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+
+/* 섹션4 슬라이드 이미지 ============================================ */
+.section4_bg {
+    background-color: #2F8EFF;
+    height: 100vh;
+    /* 슬라이드 전체를 화면 중앙에 위치시킴 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.section4_inner {
+    width: 1320px;
+    max-width: 100%;
+    margin: 0 auto;
+    /* 화면 위쪽에서 떨어지는 정도, 원하는 값으로 조절 */
+}
+
+.section4_title {
+    text-align: left;
+    /* 컨테이너(1400px) 안에서 좌측정렬 */
+    color: #fff;
+    font-size: 36px;
+    font-family: NeoDunggeunmo Pro;
+    letter-spacing: 3px;
+    margin-top: 160px;
+}
+#slide {
+    /* 화면 중앙 정렬을 위해 한 세트 폭(2480px)만큼만 보여주는 뷰포트 */
+    width: 2480px;
+    overflow: hidden;
+    position: relative;
+    margin: 0 auto;
+}
+
+/* 첫 번째 줄: 위쪽 마진  */
+.slide-row.row1 {
+    margin-top: 50px;
+}
+
+/* 두 번째 줄: 첫 번째 줄과의 간격 25px */
+.slide-row.row2 {
+    margin-top: 25px;
+  
+}
+
+.slide-row {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* width를 본인에 맞게 수정하여 사용하세요! --아래 3개 */
+.slide_inner {
+    width: 4960px;
+    /*ul길이의 두배!*/
+    display: flex;
+    gap: 20px;
+}
+
+.slide_inner ul {
+    display: flex;
+    width: 2480px;
+    /*li크기를 전부합한것보다 더 여유있게. (480×5 + 20×4 = 2480)*/
+    justify-content: space-between;
+}
+
+.slide_inner ul li {
+    width: 480px;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.slide_inner ul li img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+.slide_inner ul li:hover img {
+    transform: scale(1.08);
+    /* 살짝 확대. 숫자를 키우면 더 크게 확대됨 (1.05~1.15 사이 추천) */
+}
+.row1 .slide_inner:hover,
+.row2 .slide_inner:hover {
+    animation-play-state: paused;
+}
+
+/*슬라이드에 호버시 애니메이션이 멈추게 만듦*/
+
+/* 첫 번째 줄: 왼쪽 → 오른쪽 */
+.row1 .slide_inner {
+    animation: rotateLTR 18s linear infinite;
+    will-change: transform;
+    /* GPU가 미리 최적화 준비하도록 힌트 줌 */
+}
+
+/* 두 번째 줄: 오른쪽 → 왼쪽 */
+.row2 .slide_inner {
+    animation: rotateRTL 18s linear infinite;
+    will-change: transform;
+}
+
+@keyframes rotateLTR {
+    0% {
+        transform: translateX(-2500px);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+@keyframes rotateRTL {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-2500px);
+    }
+}
+
+
+/* 섹션5 푸터 ================= */
+.site-footer {
+    height: 580px;
+}
+.site-footer img{
+    width: 100%;
+    height: auto;
+}
+.footer_bottom_bg{
+    background-color: #63951F;
+
+}
+.footer_bottom_wrap{
+    width: 1320px;
+    margin: 0 auto;
+    height: 60px;
+    text-align: center;
+}
+.footer_bottom_wrap p{
+    color: #ffffff7c;
+    font-size: 14px;
+    padding-top: 16px;
+}
